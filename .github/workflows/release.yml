@@ -11,7 +11,7 @@ permissions: write-all
 jobs:
   job0:
     name: Release
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository and submodules
         uses: actions/checkout@v7
@@ -23,6 +23,7 @@ jobs:
           sudo mkdir -p /opt/ftpu
           sudo mount --bind "${{ github.workspace }}" /opt/ftpu
           mkdir -p "${{ github.workspace }}/../ftpu-build"
+          sudo apt update
           make USETAR=1 -C "${{ github.workspace }}/../ftpu-build/" -f "${{ github.workspace }}/makefile" all > "${{ github.workspace }}/build.log"
           mv "${{ github.workspace }}/../ftpu-build/ftpu-toolchain.tar.xz" "${{ github.workspace }}/ftpu-toolchain-linux-x64.tar.xz"
       - name: Save build.log

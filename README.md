@@ -13,8 +13,8 @@ Software toolchain includes libc with builtin RTOS named `_OS (underLineOS)` whi
 
 ## Get hw toolchain:
 
-	wget https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2025-12-04/oss-cad-suite-linux-x64-20251204.tgz
-	sudo tar -C /opt/ -xf oss-cad-suite-linux-x64-20251204.tgz
+	wget https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-11-24/oss-cad-suite-linux-x64-20261124.tgz
+	sudo tar -C /opt/ -xf oss-cad-suite-linux-x64-20261124.tgz
 	PATH="/opt/oss-cad-suite/bin:${PATH}"
 	sudo tee /etc/profile.d/fpga-toolchain.sh <<'EOF'
 	PATH="/opt/oss-cad-suite/bin:${PATH}"
@@ -155,7 +155,7 @@ To rebuild the `rv32-orangecrab0285` bitstream, use `make clean all`.
 
 The bitstreams for the xilinx FPGAs, such as `rv32-artya7100`, need to be built from their Vivado project file (ie: `ftpu/hw/rv32-artya7100/vivado/artya7100.xpr`).
 
-## Build sw toolchain (or [download prebuilt](https://github.com/fontamsoc/ftpu/releases/latest/download/ftpu-toolchain-linux-x64.tar.xz) [![pu32-toolchain](https://github.com/fontamsoc/ftpu/actions/workflows/release.yml/badge.svg)](https://github.com/fontamsoc/ftpu/actions/workflows/release.yml))
+## Build sw toolchain (or [download prebuilt](https://github.com/fontamsoc/ftpu/releases/latest/download/ftpu-toolchain-linux-x64.tar.xz) [![ftpu-toolchain](https://github.com/fontamsoc/ftpu/actions/workflows/release.yml/badge.svg)](https://github.com/fontamsoc/ftpu/actions/workflows/release.yml))
 
 Only needed in order to build software.
 

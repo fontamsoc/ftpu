@@ -11,7 +11,7 @@ PROJ := ftpu
 all: ${PROJ}-toolchain.tar.xz
 
 stamps/prereq: ../${PROJ}
-	${SUDO} apt -y install build-essential bsdmainutils dosfstools parted wget rsync cpio unzip dejagnu gettext autoconf automake autotools-dev curl libncurses-dev python3 python3-pip python-is-python3 libelf-dev libmpc-dev libmpfr-dev libgmp-dev gawk bison flex texinfo gperf libtool patchutils bc zlib1g-dev libexpat-dev ninja-build cmake libglib2.0-dev libslirp-dev
+	${SUDO} apt -y install build-essential bsdmainutils fakeroot genext2fs mtools dosfstools e2fsprogs squashfs-tools genimage parted wget rsync cpio unzip dejagnu gettext autoconf automake autotools-dev curl libncurses-dev python3 python3-pip python-is-python3 libelf-dev libmpc-dev libmpfr-dev libgmp-dev gawk bison flex texinfo gperf libtool patchutils bc zlib1g-dev libexpat-dev ninja-build cmake libglib2.0-dev libslirp-dev
 	${SUDO} mkdir -p /opt/${PROJ}-toolchain
 	${SUDO} chown "${USER}" /opt/${PROJ}-toolchain
 	mkdir -p $(dir $@) && touch $@
