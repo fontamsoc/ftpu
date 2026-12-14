@@ -6,7 +6,8 @@ on:
 
 name: ftpu-toolchain
 
-permissions: write-all
+permissions:
+  contents: write
 
 jobs:
   job0:
