@@ -8,11 +8,11 @@ SUDO := $(shell test $$(id -u) -eq 0 || echo -n sudo)
 PROJ := ftpu
 
 # Directory holding this makefile, wherever (and under whatever name) the repository was cloned.
-SRCDIR := $(abspath $(dir $(lastword ${MAKEFILE_LIST})))
+SRCDIR := $(realpath $(dir $(lastword ${MAKEFILE_LIST})))
 
 # The build must not happen inside the repository.
 ifeq ($(abspath ${CURDIR}),${SRCDIR})
-$(error Run this from a separate build directory: mkdir ../${PROJ}-build && cd ../${PROJ}-build && make -f ${SRCDIR}/makefile)
+$(error Run this from a separate build directory: mkdir ../$(notdir ${SRCDIR})-build && cd ../$(notdir ${SRCDIR})-build && make -f ${SRCDIR}/makefile)
 endif
 
 .PHONY: all

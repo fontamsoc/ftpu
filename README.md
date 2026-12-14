@@ -5,8 +5,8 @@
 **A multi-core RISC-V system-on-chip with its own RTOS, toolchain and Linux port.<br>
 Small enough to read, and it runs in a simulator before you buy any hardware.**
 
-[![ftpu-toolchain](https://github.com/fontamsoc/ftpu/actions/workflows/release.yml/badge.svg)](https://github.com/fontamsoc/ftpu/actions/workflows/release.yml)
-[![release](https://img.shields.io/github/v/release/fontamsoc/ftpu?label=release)](https://github.com/fontamsoc/ftpu/releases/latest)
+[![ftpu-toolchain](https://github.com/fontamsoc/ftsoc/actions/workflows/release.yml/badge.svg)](https://github.com/fontamsoc/ftsoc/actions/workflows/release.yml)
+[![release](https://img.shields.io/github/v/release/fontamsoc/ftsoc?label=release)](https://github.com/fontamsoc/ftsoc/releases/latest)
 ![ISA](https://img.shields.io/badge/ISA-RV32IMA-orange)
 ![boards](https://img.shields.io/badge/FPGA%20boards-5-blue)
 ![license](https://img.shields.io/badge/license-GPL--2.0--only-informational)
@@ -20,8 +20,8 @@ Small enough to read, and it runs in a simulator before you buy any hardware.**
 ## What is this?
 
 **FonTamSOC** is a complete computer described in SystemVerilog: CPU cores, caches, a
-Wishbone bus, and the peripherals around them. **ftpu** (FonTamPU) is its CPU, and the
-name of this repository, which ties the whole thing together:
+Wishbone bus, and the peripherals around them. **ftpu** (FonTamPU) is its CPU, and this
+repository, **ftsoc**, ties the whole thing together:
 
 - **A CPU you can follow.** `ftpu` is an RV32IMA core in about 10,000 lines: a 4-stage
   in-order pipeline with branch, jump and return prediction, instruction and data
@@ -50,8 +50,8 @@ and the sample programs come prebuilt.
 **1. Get the sources**
 
 ```sh
-git clone https://github.com/fontamsoc/ftpu.git
-git -C ftpu submodule update --init --depth 1 hw
+git clone https://github.com/fontamsoc/ftsoc.git
+git -C ftsoc submodule update --init --depth 1 hw
 ```
 
 **2. Get the simulator.** The [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build)
@@ -66,7 +66,7 @@ export PATH="/opt/oss-cad-suite/bin:$PATH"
 **3. Run hello world**
 
 ```sh
-cd ftpu/hw/rv32-sim
+cd ftsoc/hw/rv32-sim
 make clean sim run
 cd -
 ```
@@ -75,7 +75,7 @@ The SoC is compiled into a simulator, boots, and prints `Hello World! 👋`.
 
 ### Now try something heavier
 
-All of these run from `ftpu/hw/rv32-sim`. Pick the program with `SRAM_INITFILE`, the
+All of these run from `ftsoc/hw/rv32-sim`. Pick the program with `SRAM_INITFILE`, the
 number of cores with `CPU_COUNT`.
 
 | Try | Command |
@@ -111,7 +111,7 @@ Build with `sim_trace` instead of `sim` to record waveforms for GTKWave. `TRACE_
 and `TRACE_LEN` choose the window:
 
 ```sh
-cd ftpu/hw/rv32-sim
+cd ftsoc/hw/rv32-sim
 make clean sim_trace run SRAM_INITFILE=apps/helloworld/helloworld.32.hex TRACE_BEGIN=100 TRACE_LEN=2000
 gtkwave sim.fst
 cd -
@@ -120,10 +120,10 @@ cd -
 ## Write your own program
 
 **1. Install the toolchain.** A prebuilt GCC, binutils, GDB and C library is attached to
-[every release](https://github.com/fontamsoc/ftpu/releases/latest):
+[every release](https://github.com/fontamsoc/ftsoc/releases/latest):
 
 ```sh
-wget https://github.com/fontamsoc/ftpu/releases/latest/download/ftpu-toolchain-linux-x64.tar.xz
+wget https://github.com/fontamsoc/ftsoc/releases/latest/download/ftpu-toolchain-linux-x64.tar.xz
 sudo tar -xf ftpu-toolchain-linux-x64.tar.xz -C /opt/
 export PATH="/opt/ftpu-toolchain/bin:$PATH"
 ```
@@ -135,10 +135,10 @@ Only needed if the prebuilt one does not suit you. It fetches the toolchain sour
 installs build prerequisites with `apt`, and installs into `/opt/ftpu-toolchain/`.
 
 ```sh
-git -C ftpu submodule update --init
+git -C ftsoc submodule update --init
 sudo ln -snf /bin/bash /bin/sh   # note: makes bash the system-wide /bin/sh
-mkdir ftpu-build && cd ftpu-build
-make -f ../ftpu/makefile clean all
+mkdir ftsoc-build && cd ftsoc-build
+make -f ../ftsoc/makefile clean all
 cd -
 ```
 
@@ -148,7 +148,7 @@ cd -
 core ran each:
 
 ```c
-// ftpu/hw/rv32-sim/apps/hello_threads/hello_threads.c
+// ftsoc/hw/rv32-sim/apps/hello_threads/hello_threads.c
 #include <stdio.h>
 #include <_os.h>
 
@@ -178,7 +178,7 @@ void main (void) {
 **3. Build and run it**, borrowing the hello-world makefile:
 
 ```sh
-cd ftpu/hw/rv32-sim
+cd ftsoc/hw/rv32-sim
 mkdir -p apps/hello_threads && cp apps/helloworld/makefile apps/hello_threads/
 # save the program above as apps/hello_threads/hello_threads.c, then:
 make -C apps/hello_threads APPNAME=hello_threads
@@ -212,7 +212,7 @@ each, a committed build is ready, and a new program is swapped into it without
 synthesizing again.
 
 ```sh
-cd ftpu/hw/rv32-orangecrab0285/yosys
+cd ftsoc/hw/rv32-orangecrab0285/yosys
 make updsram SRAM_INITFILE=../../rv32-sim/apps/coremark/rv32/coremark.32.hex
 # Hold the button on the OrangeCrab while plugging it in: it enters its bootloader.
 make prog
@@ -222,7 +222,7 @@ cd -
 The Tang Nano 20K's on-chip RAM holds 32 KB, enough for hello world:
 
 ```sh
-cd ftpu/hw/rv32-tangnano20k/yosys
+cd ftsoc/hw/rv32-tangnano20k/yosys
 make updsram SRAM_INITFILE=../../rv32-sim/apps/helloworld/helloworld.32.hex
 openFPGALoader -b tangnano20k tangnano20k.fs    # until power-off; make prog writes the flash
 cd -
@@ -265,7 +265,7 @@ that goes with it, and attaches that toolchain prebuilt.
 
 ## Questions, ideas, a new board?
 
-[Open an issue](https://github.com/fontamsoc/ftpu/issues). Reports of what did not work
+[Open an issue](https://github.com/fontamsoc/ftsoc/issues). Reports of what did not work
 on your machine are as welcome as patches. If you want to bring up another board, the
 five existing ports are there to be read as examples.
 
