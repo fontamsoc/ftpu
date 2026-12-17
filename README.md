@@ -11,10 +11,6 @@ Small enough to read, and it runs in a simulator before you buy any hardware.**
 ![boards](https://img.shields.io/badge/FPGA%20boards-5-blue)
 ![license](https://img.shields.io/badge/license-GPL--2.0--only-informational)
 
-| A raytracer on 4 simulated cores | The spinning donut |
-| :---: | :---: |
-| <a href="https://asciinema.org/a/UIcnlQwMG7LbE2BC"><img src="https://asciinema.org/a/UIcnlQwMG7LbE2BC.svg" alt="tinyraytracer on 4 simulated cores" width="380"></a> | <a href="https://asciinema.org/a/4CVBZtxyRuiCEO0z"><img src="https://asciinema.org/a/4CVBZtxyRuiCEO0z.svg" alt="The spinning donut" width="380"></a> |
-
 </div>
 
 ## What is this?
