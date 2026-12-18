@@ -54,8 +54,8 @@ git -C ftsoc submodule update --init --depth 1 hw
 is one download (about 700 MB) and also brings the FPGA tools used further down.
 
 ```sh
-wget https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-12-12/oss-cad-suite-linux-x64-20261212.tgz
-sudo tar -C /opt -xf oss-cad-suite-linux-x64-20261212.tgz
+wget https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-11-24/oss-cad-suite-linux-x64-20261124.tgz
+sudo tar -C /opt -xf oss-cad-suite-linux-x64-20261124.tgz
 export PATH="/opt/oss-cad-suite/bin:$PATH"
 ```
 
@@ -157,7 +157,7 @@ static _SEM_DEF(done, 1, 0);
 static void worker (void *arg) {
 	for (volatile unsigned n = 0; n < 20000; ++n); // some work, so the threads overlap
 	ran_on[(uintptr_t)arg] = _cpuid();
-	if (_atomic_dec(&busy) == 1)        // the last one out wakes main()
+	if (_atomic_dec(&busy) == 1) // the last one out wakes main()
 		_sem_put(&done, _DATE_MAX);
 }
 
